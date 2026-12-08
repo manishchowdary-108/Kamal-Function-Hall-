@@ -29,9 +29,20 @@ try {
   if (error.code !== 'ENOENT') throw error;
 }
 
-const endpoint = process.env.FORMSPREE_ENDPOINT || localEnv.FORMSPREE_ENDPOINT;
-if (!endpoint || !/^https:\/\/formspree\.io\/f\/[\w-]+\/?$/.test(endpoint)) {
-  throw new Error('Set FORMSPREE_ENDPOINT to your Formspree form URL in Netlify site environment variables or your local .env file.');
+const endpoint = (process.env.FORMSPREE_ENDPOINT || localEnv.FORMSPREE_ENDPOINT || '').trim();
+if (!endpoint) {
+  console.error(
+    'Build failed: FORMSPREE_ENDPOINT is not set. Add it to the Netlify project environment variables ' +
+      '(with the "Builds" scope) or to your local .env file, then redeploy.',
+  );
+  process.exit(1);
+}
+if (!/^https:\/\/formspree\.io\/f\/[\w-]+\/?$/.test(endpoint)) {
+  console.error(
+    'Build failed: FORMSPREE_ENDPOINT is set but is not a Formspree form URL. ' +
+      'Expected a value like https://formspree.io/f/your-form-id.',
+  );
+  process.exit(1);
 }
 
 const publicFiles = [
