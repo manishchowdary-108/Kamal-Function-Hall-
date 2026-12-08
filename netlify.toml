@@ -4,6 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Formspree endpoints are public form identifiers, not API secrets.
+  # Without this, Netlify's secrets scan blocks the deploy because the
+  # endpoint value is also kept as the local fallback in vite.config.js.
+  SECRETS_SCAN_OMIT_KEYS = "FORMSPREE_ENDPOINT"
 
 [[headers]]
   for = "/assets/*"
