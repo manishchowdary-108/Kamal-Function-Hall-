@@ -1,0 +1,414 @@
+@media (max-width: 1100px) {
+  .gallery-grid {
+    grid-template-rows: repeat(2, minmax(0, 205px));
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 8.8vw, 5.8rem);
+  }
+}
+
+@media (max-width: 920px) {
+  :root {
+    --header-h: 72px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .topline-note {
+    display: none;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .hero-inner {
+    padding-block: 7rem 8.5rem;
+  }
+
+  .hero-caption {
+    bottom: 1.5rem;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .intro-kicker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0;
+  }
+
+  .intro-kicker .eyebrow {
+    margin-bottom: 0;
+  }
+
+  .intro-kicker-rule span {
+    width: 4rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .intro-index {
+    position: static;
+    margin-left: auto;
+    font-size: 3rem;
+  }
+
+  .intro-seal {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2.5rem;
+    padding-right: clamp(1.25rem, 6vw, 5rem);
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-media {
+    min-height: 420px;
+  }
+
+  .feature-badge {
+    right: 1.4rem;
+    bottom: 1.4rem;
+    width: 88px;
+    height: 88px;
+  }
+
+  .feature-panel {
+    padding: 4.5rem clamp(1.25rem, 6vw, 4rem) 4rem;
+  }
+
+  .feature-panel-inner {
+    max-width: 34rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: none;
+    grid-template-rows: none;
+    grid-auto-rows: 235px;
+  }
+
+  .gallery-cell {
+    grid-area: auto;
+  }
+
+  .gallery-cell-tall {
+    grid-row: span 2;
+  }
+
+  .gallery-cell-wide {
+    grid-column: span 2;
+  }
+
+  .gallery-card {
+    height: 100%;
+  }
+
+  .inquiry-grid {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+  }
+
+  .contact-strip-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-heading {
+    grid-column: 1 / -1;
+  }
+
+  .footer-top {
+    flex-wrap: wrap;
+    gap: 1.4rem 2rem;
+  }
+
+  .footer-nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 1.2rem;
+    transform: none;
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 58px);
+  }
+
+  .lightbox-next {
+    right: auto;
+    left: calc(50% + 12px);
+  }
+
+  .lightbox-prev:hover,
+  .lightbox-next:hover {
+    transform: scale(1.06);
+  }
+
+  .lightbox-count {
+    left: auto;
+    right: 1.6rem;
+    bottom: 1.9rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .topline-contacts .topline-email {
+    display: none;
+  }
+
+  .topline-inner {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .topline-location {
+    display: none;
+  }
+
+  .brand-mark {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .hero {
+    min-height: 660px;
+  }
+
+  .hero-frame {
+    inset: 0.8rem;
+  }
+
+  .hero-inner {
+    padding-block: 6rem 8rem;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(2.9rem, 12.5vw, 4.6rem);
+  }
+
+  .hero-copy {
+    font-size: 0.94rem;
+  }
+
+  .hero-actions {
+    gap: 1.2rem;
+  }
+
+  .hero-caption {
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero-caption-location {
+    display: none;
+  }
+
+  .marquee-item {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .intro-copy p {
+    font-size: 0.98rem;
+  }
+
+  .intro-seal {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .gallery-heading {
+    display: block;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-intro {
+    max-width: 24rem;
+    margin-top: 1rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+    grid-auto-rows: 250px;
+    gap: 0.9rem;
+  }
+
+  .gallery-cell-tall {
+    grid-row: span 2;
+    grid-column: auto;
+  }
+
+  .gallery-cell-wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .gallery-caption-title {
+    font-size: 1.1rem;
+  }
+
+  .gallery-note {
+    font-size: 0.66rem;
+    line-height: 1.6;
+  }
+
+  .quote-lotus {
+    width: 34px;
+    height: 34px;
+  }
+
+  .quote-lotus-left {
+    left: 5%;
+    top: 12%;
+  }
+
+  .quote-lotus-right {
+    right: 5%;
+    bottom: 12%;
+  }
+
+  .quote-band p br {
+    display: none;
+  }
+
+  .contact-strip-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-heading {
+    grid-column: auto;
+  }
+
+  .footer-top {
+    align-items: flex-start;
+  }
+
+  .footer-tagline {
+    width: 100%;
+    order: 2;
+  }
+
+  .back-top {
+    margin-left: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .location-card {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --header-h: 66px;
+  }
+
+  .topline {
+    font-size: 0.55rem;
+  }
+
+  .header-inner {
+    gap: 1rem;
+  }
+
+  .brand-name small {
+    font-size: 0.46rem;
+    letter-spacing: 0.24em;
+  }
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-frame {
+    border-radius: 40% 40% 6px 6px / 12% 12% 6px 6px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-call {
+    align-self: flex-start;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .inquiry-form {
+    padding: 1.3rem 1.1rem;
+  }
+
+  .lightbox-figure figcaption {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .lightbox-figure figcaption small {
+    font-size: 0.52rem;
+  }
+
+  .back-top {
+    font-size: 0.52rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track,
+  .seal-ring,
+  .quote-lotus,
+  .hero-scroll-line::after {
+    animation: none !important;
+  }
+
+  .photo-img {
+    opacity: 1;
+  }
+}

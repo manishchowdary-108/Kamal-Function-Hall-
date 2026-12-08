@@ -1,0 +1,375 @@
+:root {
+  --paper: #fff9ef;
+  --paper-soft: #fbf1e0;
+  --cream: #f5ead9;
+  --cream-deep: #eeddc4;
+  --ink: #3a201b;
+  --ink-soft: #6b4f43;
+  --muted: #7a6053;
+  --gold: #c58a38;
+  --gold-light: #e4b85f;
+  --gold-pale: #f0d9a8;
+  --maroon: #4a1d1d;
+  --maroon-deep: #321514;
+  --maroon-ink: #2a1211;
+  --red: #a83c31;
+  --line: rgba(91, 48, 34, 0.18);
+  --line-strong: rgba(91, 48, 34, 0.3);
+  --white: #fffdf9;
+  --font-display: 'Yeseva One', 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 18px 50px rgba(58, 21, 23, 0.12);
+  --shadow-lift: 0 28px 70px rgba(58, 21, 23, 0.2);
+  --radius: 3px;
+  --header-h: 78px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 14px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(162, 111, 58, 0.09) 0.7px, transparent 0.7px);
+  background-size: 14px 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  color: inherit;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  font-style: normal;
+}
+
+img,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--maroon-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 6vw, 5rem);
+}
+
+.section {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 300;
+  padding: 0.8rem 1.3rem;
+  background: var(--maroon);
+  color: var(--paper);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top 0.3s var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shared type and controls */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.eyebrow-rule {
+  flex: 0 0 auto;
+  width: 2.2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.72;
+}
+
+.eyebrow.light {
+  color: var(--gold-light);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  min-height: 3.1rem;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, var(--gold-light), var(--gold));
+  transform: translateX(-101%);
+  transition: transform 0.5s var(--ease-out);
+  z-index: 0;
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button-label,
+.button-icon {
+  position: relative;
+  z-index: 1;
+}
+
+.button-icon {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(58, 21, 23, 0.18);
+}
+
+.button:hover .button-icon {
+  transform: translate(3px, -3px);
+}
+
+.button-light {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--maroon-ink);
+}
+
+.button-light:hover {
+  color: var(--maroon-ink);
+  border-color: var(--gold-light);
+}
+
+.button-dark {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--paper);
+}
+
+.button-dark:hover {
+  color: var(--maroon-ink);
+  border-color: var(--gold-light);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+  box-shadow: none;
+}
+
+.button:disabled::before {
+  display: none;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--gold);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.text-link svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.text-link:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.text-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Progressive image loading */
+
+.photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: var(--cream-deep);
+  background-size: cover;
+  background-position: center;
+}
+
+.photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+
+.photo.is-loaded .photo-img {
+  opacity: 1;
+}
+
+/* Ornamental divider */
+
+.flourish {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(320px, 78%);
+  color: var(--gold);
+}
+
+.flourish svg {
+  width: 100%;
+  height: 18px;
+  overflow: visible;
+}
+
+.flourish-lotus {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: currentColor;
+}
+
+.flourish-light {
+  color: var(--gold-light);
+}
