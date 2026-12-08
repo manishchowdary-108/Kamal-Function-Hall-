@@ -14,7 +14,7 @@ function RotatingSeal() {
         </defs>
         <text>
           <textPath href="#seal-path" textLength="474" lengthAdjust="spacing">
-            Your day · Your way · Kamal Function Hall · Pipliya Kala ·
+            Padharo Sa · Kamal Function Hall · Pipliya Kala · Rajasthan ·
           </textPath>
         </text>
       </svg>
@@ -34,7 +34,7 @@ export default function Intro() {
           <Reveal>
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              A little more meaningful
+              Our space · Pipliya Kala
             </p>
           </Reveal>
           <Reveal delay={0.1} className="intro-kicker-rule">
@@ -53,15 +53,18 @@ export default function Intro() {
           </Reveal>
           <Reveal delay={0.1}>
             <p>
-              From the first welcome to the last goodbye, a celebration is made of the small
-              things — familiar faces, shared laughter, and room to be together. Kamal Function
-              Hall is a local gathering place in Pipliya Kala, ready to be part of your next
-              special day.
+              In Rajasthan, a celebration is never just an event. It is a homecoming — the
+              courtyard filling with colour, the dhol starting up, and everyone you love
+              arriving at once.
+            </p>
+            <p>
+              Kamal Function Hall is a local gathering place in Pipliya Kala, ready to hold
+              your next celebration with the warmth of Rajasthani hospitality.
             </p>
           </Reveal>
           <Reveal delay={0.18}>
             <a className="text-link" href="#inquiry">
-              Tell us what you’re planning
+              Tell us what you’re celebrating
               <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
             </a>
           </Reveal>

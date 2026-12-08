@@ -19,12 +19,15 @@ export default function QuoteBand() {
 
       <Reveal className="quote-inner" amount={0.4}>
         <Flourish className="quote-flourish" tone="light" />
+        <span className="quote-devanagari devanagari" aria-hidden="true">
+          पधारो सा
+        </span>
         <p>
-          “The best celebrations feel{' '}
+          “Padharo Sa. In Rajasthan,{' '}
           <br />
-          like <em>they belong to you.</em>”
+          a guest is never a <em>stranger.</em>”
         </p>
-        <span className="quote-byline">Kamal Function Hall · Pipliya Kala</span>
+        <span className="quote-byline">A Rajasthani welcome · Kamal Function Hall</span>
       </Reveal>
     </section>
   );

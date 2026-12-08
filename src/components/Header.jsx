@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
 import { navLinks, venue } from '../data/site.js';
 import { useActiveSection } from '../hooks/useActiveSection.js';
 
-const SECTION_IDS = ['home', 'story', 'celebrations', 'gallery', 'inquiry'];
+const SECTION_IDS = ['home', 'story', 'welcome', 'celebrations', 'couple', 'gallery', 'inquiry'];
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function Header() {
@@ -69,7 +69,7 @@ export default function Header() {
             );
           })}
           <a className="nav-cta" href="#inquiry">
-            Make an inquiry
+            Plan your celebration
             <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
           </a>
         </nav>
@@ -107,7 +107,7 @@ export default function Header() {
             transition={{ duration: 0.35, ease: EASE }}
           >
             <nav className="mobile-menu-nav" aria-label="Mobile navigation">
-              {[...navLinks, { href: '#inquiry', label: 'Make an inquiry' }].map((link, index) => (
+              {[...navLinks, { href: '#inquiry', label: 'Plan your celebration' }].map((link, index) => (
                 <motion.a
                   key={link.href}
                   href={link.href}

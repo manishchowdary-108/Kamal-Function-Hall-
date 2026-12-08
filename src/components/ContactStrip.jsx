@@ -9,7 +9,7 @@ export default function ContactStrip() {
         <Reveal className="contact-heading">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
-            We’d love to hear from you
+            Padharo Sa · Say hello
           </p>
           <h2 id="contact-title">Contact us</h2>
         </Reveal>

@@ -1,7 +1,7 @@
 export const venue = {
   name: 'Kamal Function Hall',
   shortName: 'Kamal',
-  tagline: 'Celebrate Life’s Special Moments',
+  tagline: 'Padharo Sa — a royal welcome to your celebrations',
   phone: '94403 58417',
   phoneHref: 'tel:+919440358417',
   email: 'kamalfunctionhall@gmail.com',
@@ -15,80 +15,103 @@ export const venue = {
 };
 
 export const navLinks = [
-  { href: '#story', label: 'Our space' },
+  { href: '#welcome', label: 'The welcome' },
   { href: '#celebrations', label: 'Celebrations' },
+  { href: '#couple', label: 'Bride & Groom' },
   { href: '#gallery', label: 'Gallery' },
 ];
 
 export const occasions = [
   {
-    title: 'Weddings & family celebrations',
-    detail: 'Vows, receptions and the people who matter most.',
+    title: 'Weddings & receptions',
+    detail: 'Vows, vidaai and the whole clan under one roof.',
   },
   {
-    title: 'Parties & special occasions',
-    detail: 'Birthdays, anniversaries and milestones worth marking.',
+    title: 'Sangeet & mehndi',
+    detail: 'Music, henna and a courtyard full of colour.',
   },
   {
-    title: 'Community gatherings',
-    detail: 'Functions, meetings and shared celebrations.',
+    title: 'Family & community gatherings',
+    detail: 'Birthdays, anniversaries and the occasions that bring everyone home.',
   },
 ];
 
 export const marqueeWords = [
+  'Padharo Sa',
+  'Khammaghani',
   'Weddings',
-  'Receptions',
-  'Family celebrations',
-  'Community gatherings',
-  'Milestones',
+  'Sangeet',
+  'Mehndi',
+  'Dhol',
+  'Ghoomar',
+  'Marigold',
+];
+
+export const welcomeRituals = [
+  {
+    title: 'Tilak & garland',
+    detail: 'A welcome at the door — saffron, marigolds and the feeling of being expected.',
+  },
+  {
+    title: 'Dhol & folk song',
+    detail: 'The beat that gathers everyone, from the courtyard to the dance floor.',
+  },
+  {
+    title: 'Marigold & mehndi',
+    detail: 'Warm colour, intricate patterns and the gold of a Rajasthani evening.',
+  },
 ];
 
 export const galleryPhotos = [
   {
-    key: 'gallery-4',
-    src: '/images/gallery-4.webp',
-    alt: 'A family celebrating together outdoors with confetti in the air',
-    caption: 'All together',
-    note: 'The people who make the day',
+    key: 'gallery-1',
+    src: '/images/gallery-1.webp',
+    alt: 'The honey-coloured courtyard and arched galleries of a Rajasthani palace',
+    caption: 'The palace',
+    note: 'Arches, courtyards and a sense of occasion',
     width: 1200,
     height: 1800,
     span: 'tall',
-  },
-  {
-    key: 'gallery-1',
-    src: '/images/gallery-1.webp',
-    alt: 'Close-up of a couple holding a bouquet with wedding rings on their hands',
-    caption: 'The little details',
-    note: 'Rings, flowers, promises',
-    width: 1200,
-    height: 800,
-    span: 'standard',
-  },
-  {
-    key: 'gallery-3',
-    src: '/images/gallery-3.webp',
-    alt: 'A long celebration table set with flowers, candles and place settings',
-    caption: 'Gather round',
-    note: 'A table set for everyone',
-    width: 1200,
-    height: 800,
-    span: 'standard',
+    focus: 'center 45%',
   },
   {
     key: 'gallery-2',
     src: '/images/gallery-2.webp',
-    alt: 'Two decorated chairs facing each other on a green lawn',
-    caption: 'Say it outdoors',
-    note: 'Room to breathe',
+    alt: 'A Rajasthani bride in a red and gold lehenga, standing in a warm interior',
+    caption: 'The bride',
+    note: 'Red, gold and a hundred promises',
+    width: 1200,
+    height: 800,
+    span: 'standard',
+    focus: 'center',
+  },
+  {
+    key: 'gallery-3',
+    src: '/images/gallery-3.webp',
+    alt: 'A Rajasthani groom in a white sherwani and red safa',
+    caption: 'The groom',
+    note: 'The safa, the sherwani, the moment before',
+    width: 1200,
+    height: 800,
+    span: 'standard',
+    focus: 'center',
+  },
+  {
+    key: 'gallery-4',
+    src: '/images/gallery-4.webp',
+    alt: 'A bride and groom exchanging marigold garlands at a Rajasthani wedding',
+    caption: 'The varmala',
+    note: 'The moment two families become one',
     width: 1200,
     height: 800,
     span: 'wide',
+    focus: 'center',
   },
 ];
 
 export const eventOptions = [
   'Wedding',
+  'Sangeet or mehndi',
   'Family celebration',
-  'Party or special occasion',
   'Other gathering',
 ];

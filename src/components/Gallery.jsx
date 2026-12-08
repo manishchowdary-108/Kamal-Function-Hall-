@@ -52,6 +52,7 @@ function GalleryCard({ photo, index, onOpen }) {
           blur={blurs[photo.key]}
           alt={photo.alt}
           className="gallery-photo"
+          imgStyle={{ objectPosition: photo.focus }}
           sizes="(max-width: 720px) 100vw, (max-width: 1024px) 50vw, 33vw"
           width={photo.width}
           height={photo.height}
@@ -181,15 +182,16 @@ export default function Gallery() {
           <Reveal>
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              A glimpse of the feeling
+              A glimpse of Rajasthan
             </p>
             <h2 id="gallery-title">
-              Gathered in <em>good company.</em>
+              The palace, the bride, the <em>groom.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.12} className="gallery-intro">
             <p>
-              Every celebration has its own character. Here’s a little inspiration for yours.
+              Palace-inspired grandeur, the people at the centre of the day, and the details
+              that make a Rajasthani wedding.
             </p>
           </Reveal>
         </div>
@@ -208,7 +210,8 @@ export default function Gallery() {
         </div>
 
         <p className="gallery-note">
-          Photography is illustrative. Contact us to discuss the venue and your event requirements.
+          Palace and wedding photography is illustrative of the Rajasthani setting. Contact us
+          to discuss the venue and your event requirements.
         </p>
       </div>
 

@@ -1,7 +1,7 @@
 {
   "name": "Kamal Function Hall",
   "short_name": "Kamal Hall",
-  "description": "A welcoming celebration venue in Pipliya Kala, Pali district, Rajasthan, for weddings, family celebrations, parties and community gatherings.",
+  "description": "Padharo Sa. A Rajasthani palace-inspired celebration venue in Pipliya Kala, Pali, for weddings, sangeet, mehndi and family gatherings.",
   "lang": "en-IN",
   "dir": "ltr",
   "start_url": "/",
@@ -10,7 +10,11 @@
   "orientation": "portrait-primary",
   "background_color": "#fff9ef",
   "theme_color": "#4a1d1d",
-  "categories": ["events", "lifestyle", "travel"],
+  "categories": [
+    "events",
+    "lifestyle",
+    "travel"
+  ],
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -35,6 +39,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Plan your celebration",
+      "short_name": "Plan a celebration",
+      "description": "Send a wedding, sangeet or family celebration inquiry",
+      "url": "/#inquiry"
     }
   ]
 }

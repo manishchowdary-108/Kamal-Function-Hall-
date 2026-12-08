@@ -12,7 +12,7 @@ import json
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
@@ -75,6 +75,8 @@ def tracked_text(
     fill,
     tracking: int = 0,
     anchor_center: bool = False,
+    stroke_width: int = 0,
+    stroke_fill=None,
 ):
     widths = [draw.textlength(char, font=font) for char in text]
     total = sum(widths) + tracking * max(0, len(text) - 1)
@@ -82,83 +84,109 @@ def tracked_text(
     if anchor_center:
         x -= total / 2
     for char, width in zip(text, widths):
-        draw.text((x, y), char, font=font, fill=fill)
+        draw.text(
+            (x, y),
+            char,
+            font=font,
+            fill=fill,
+            stroke_width=stroke_width,
+            stroke_fill=stroke_fill,
+        )
         x += width + tracking
     return total
 
 
 def build_social_card(emblem: Image.Image) -> None:
     width, height = 1200, 630
-    card = Image.new("RGB", (width, height), MAROON)
+    photo = Image.open(SOURCE / "rajasthan" / "palace-night.jpg").convert("RGB")
+    photo = ImageOps.fit(photo, (width, height), method=Image.LANCZOS, centering=(0.5, 0.5))
+    card = photo.convert("RGBA")
 
-    glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    glow_draw = ImageDraw.Draw(glow)
-    for radius in range(520, 40, -14):
-        alpha = int(16 * (1 - radius / 560))
-        glow_draw.ellipse(
-            (140 - radius, height // 2 - radius, 140 + radius, height // 2 + radius),
-            fill=(196, 126, 52, alpha),
-        )
-    card = Image.alpha_composite(card.convert("RGBA"), glow)
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    overlay_draw = ImageDraw.Draw(overlay)
+    for x in range(width):
+        alpha = int(232 * (1 - x / width) ** 0.65)
+        overlay_draw.line([(x, 0), (x, height)], fill=(42, 15, 17, max(alpha, 40)))
+    overlay_draw.rectangle((0, 0, width, height), fill=(42, 15, 17, 38))
 
-    pattern = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    pattern_draw = ImageDraw.Draw(pattern)
-    for y in range(0, height, 16):
-        for x in range(0, width, 16):
-            pattern_draw.ellipse((x, y, x + 1, y + 1), fill=(240, 199, 123, 22))
-    card = Image.alpha_composite(card, pattern)
+    bottom = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    bottom_draw = ImageDraw.Draw(bottom)
+    for y in range(360, height):
+        alpha = int(105 * ((y - 360) / (height - 360)) ** 1.1)
+        bottom_draw.line([(0, y), (width, y)], fill=(35, 12, 14, alpha))
+    overlay = Image.alpha_composite(overlay, bottom)
+    card = Image.alpha_composite(card, overlay)
 
     draw = ImageDraw.Draw(card)
     draw.rectangle((34, 34, width - 35, height - 35), outline=(201, 156, 88, 110), width=2)
     draw.rectangle((46, 46, width - 47, height - 47), outline=(201, 156, 88, 45), width=1)
 
-    art = emblem.copy()
-    art.thumbnail((410, 410), Image.LANCZOS)
-    card.alpha_composite(art, (112, (height - art.height) // 2))
+    title_font = ImageFont.truetype(SERIF_BOLD, 58)
+    sub_font = ImageFont.truetype(SERIF, 30)
+    eyebrow_font = ImageFont.truetype(SANS_BOLD, 18)
+    foot_font = ImageFont.truetype(SANS_BOLD, 17)
 
-    title_font = ImageFont.truetype(SERIF_BOLD, 86)
-    sub_font = ImageFont.truetype(SANS_BOLD, 24)
-    place_font = ImageFont.truetype(SANS_BOLD, 20)
-    tag_font = ImageFont.truetype(SERIF, 27)
+    draw.line((70, 118, 146, 118), fill=GOLD, width=2)
+    tracked_text(draw, (164, 82), "PADHARO SA  ·  RAJASTHAN", eyebrow_font, GOLD, tracking=2)
+    draw.text((68, 150), "Kamal", font=title_font, fill=CREAM)
+    draw.text((68, 218), "Function Hall", font=title_font, fill=CREAM)
+    draw.text((68, 320), "A royal welcome to your celebrations.", font=sub_font, fill=(244, 222, 187))
+    draw.line((70, 392, 420, 392), fill=(197, 138, 56), width=2)
+    tracked_text(
+        draw,
+        (70, 430),
+        "PIPLIYA KALA  ·  PALI  ·  RAJASTHAN",
+        foot_font,
+        (244, 228, 200),
+        tracking=2,
+        stroke_width=2,
+        stroke_fill=(35, 12, 14),
+    )
+    tracked_text(
+        draw,
+        (70, 466),
+        "WEDDINGS  ·  SANGEET  ·  FAMILY CELEBRATIONS",
+        foot_font,
+        (240, 199, 123),
+        tracking=2,
+        stroke_width=2,
+        stroke_fill=(35, 12, 14),
+    )
 
-    text_x = 610
-    tracked_text(draw, (text_x, 158), "KAMAL", title_font, (244, 226, 194), tracking=4)
-    tracked_text(draw, (text_x + 2, 268), "FUNCTION HALL", sub_font, GOLD, tracking=8)
-
-    draw.line((text_x + 2, 330, text_x + 330, 330), fill=(201, 156, 88, 170), width=2)
-    draw.ellipse((text_x + 160, 324, text_x + 172, 336), fill=GOLD)
-
-    tracked_text(draw, (text_x + 2, 368), "PIPLIYA KALA  ·  PALI, RAJASTHAN", place_font, (226, 203, 173), tracking=3)
-    tracked_text(draw, (text_x + 2, 420), "Celebrate life's special moments", tag_font, (214, 177, 126))
+    mark = emblem.copy()
+    mark.thumbnail((120, 120), Image.LANCZOS)
+    mx, my = 1000, 72
+    draw.ellipse((mx - 8, my - 8, mx + 128, my + 128), fill=CREAM + (255,))
+    draw.ellipse((mx - 2, my - 2, mx + 122, my + 122), outline=GOLD, width=2)
+    card.alpha_composite(mark, (mx + (120 - mark.width) // 2, my + (120 - mark.height) // 2))
 
     card.convert("RGB").save(PUBLIC / "og-image.jpg", "JPEG", quality=88, optimize=True, progressive=True)
 
 
 def build_photos() -> dict[str, str]:
-    """Create responsive WebP photography plus tiny blur-up placeholders."""
+    """Create the Rajasthani WebP photography plus tiny blur-up placeholders."""
     sources = {
-        "hero": ("hero.jpg", 2000),
-        "feature": ("feature.jpg", 1500),
-        "gallery-1": ("gallery-1.jpg", 1200),
-        "gallery-2": ("gallery-2.jpg", 1200),
-        "gallery-3": ("gallery-3.jpg", 1200),
-        "gallery-4": ("gallery-4.jpg", 1200),
+        "hero": ("rajasthan/palace-night.jpg", (2000, 1292), (0.5, 0.5)),
+        "feature": ("rajasthan/palace-facade.jpg", (1500, 1001), (0.5, 0.55)),
+        "welcome": ("rajasthan/welcome-arch.jpg", (1200, 1600), (0.5, 0.5)),
+        "bride": ("rajasthan/bride-portrait.jpg", (1200, 1600), (0.5, 0.32)),
+        "groom": ("rajasthan/groom-portrait.jpg", (1200, 1600), (0.5, 0.28)),
+        "couple": ("rajasthan/couple-varmala.jpg", (1800, 1100), (0.5, 0.5)),
+        "gallery-1": ("rajasthan/palace-courtyard.jpg", (1200, 1800), (0.5, 0.45)),
+        "gallery-2": ("rajasthan/bride-gallery.jpg", (1200, 800), (0.5, 0.16)),
+        "gallery-3": ("rajasthan/groom-gallery.jpg", (1200, 800), (0.5, 0.18)),
+        "gallery-4": ("rajasthan/couple-varmala.jpg", (1200, 800), (0.5, 0.5)),
     }
     blurs: dict[str, str] = {}
-    for name, (filename, target_width) in sources.items():
+    for name, (filename, size, centering) in sources.items():
         image = Image.open(SOURCE / filename).convert("RGB")
-        if image.width > target_width:
-            image = image.resize(
-                (target_width, round(image.height * target_width / image.width)),
-                Image.LANCZOS,
-            )
+        image = ImageOps.fit(image, size, method=Image.LANCZOS, centering=centering)
         image.save(IMAGES / f"{name}.webp", "WEBP", quality=82, method=6)
 
         tiny = image.copy()
-        tiny.thumbnail((24, 24), Image.LANCZOS)
-        tiny = tiny.filter(ImageFilter.GaussianBlur(1))
+        tiny.thumbnail((28, 28), Image.LANCZOS)
         buffer = io.BytesIO()
-        tiny.save(buffer, "WEBP", quality=45, method=6)
+        tiny.save(buffer, "WEBP", quality=35, method=6)
         blurs[name] = "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode()
 
     data_dir = ROOT / "src" / "data"
@@ -191,6 +219,10 @@ def main() -> None:
             icon.convert("RGB").save(PUBLIC / "apple-touch-icon.png", "PNG", optimize=True)
         if size in (192, 512):
             icon.convert("RGB").save(PUBLIC / f"android-chrome-{size}x{size}.png", "PNG", optimize=True)
+
+    fit_square(mark, 150, ratio=0.72).convert("RGB").save(
+        PUBLIC / "mstile-150x150.png", "PNG", optimize=True
+    )
 
     ico_sizes = [16, 32, 48]
     ico_images = [fit_square(mark, size, ratio=0.72) for size in ico_sizes]

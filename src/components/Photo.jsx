@@ -6,6 +6,7 @@ export default function Photo({
   blur,
   className = '',
   imageClassName = '',
+  imgStyle,
   loading = 'lazy',
   fetchPriority,
   width,
@@ -30,6 +31,7 @@ export default function Photo({
         fetchPriority={fetchPriority}
         decoding="async"
         sizes={sizes}
+        style={imgStyle}
         onLoad={(event) => {
           setLoaded(true);
           onLoad?.(event);

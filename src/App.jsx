@@ -1,3 +1,4 @@
+import BrideGroom from './components/BrideGroom.jsx';
 import Celebrations from './components/Celebrations.jsx';
 import ContactStrip from './components/ContactStrip.jsx';
 import Footer from './components/Footer.jsx';
@@ -10,6 +11,7 @@ import Marquee from './components/Marquee.jsx';
 import QuoteBand from './components/QuoteBand.jsx';
 import ScrollProgress from './components/ScrollProgress.jsx';
 import Topline from './components/Topline.jsx';
+import Welcome from './components/Welcome.jsx';
 
 export default function App() {
   return (
@@ -24,7 +26,9 @@ export default function App() {
         <Hero />
         <Marquee />
         <Intro />
+        <Welcome />
         <Celebrations />
+        <BrideGroom />
         <QuoteBand />
         <Gallery />
         <Inquiry />

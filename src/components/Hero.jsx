@@ -4,9 +4,9 @@ import { MapPin, Phone } from 'lucide-react';
 import { venue } from '../data/site.js';
 import blurs from '../data/photo-blurs.json';
 import ActionLink from './ActionLink.jsx';
-import Lotus from './Lotus.jsx';
 import Particles from './Particles.jsx';
 import Photo from './Photo.jsx';
+import Toran from './Toran.jsx';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -38,7 +38,7 @@ export default function Hero() {
         <Photo
           src="/images/hero.webp"
           blur={blurs.hero}
-          alt="A warmly lit banquet hall prepared for a celebration"
+          alt="The illuminated courtyard of a Rajasthani palace, with carved sandstone arches and warm lantern light"
           className="hero-photo"
           loading="eager"
           fetchPriority="high"
@@ -60,10 +60,9 @@ export default function Hero() {
         transition={{ duration: 1.6, delay: 0.15, ease: EASE }}
       >
         <span className="hero-frame-inner" />
-        <span className="hero-crest">
-          <Lotus />
-        </span>
       </motion.div>
+
+      <Toran className="hero-toran" />
 
       <motion.div
         className="container hero-inner"
@@ -76,23 +75,25 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
         >
           <span className="eyebrow-rule" />
-          A place for your people
+          <span className="devanagari">पधारो सा</span>
+          <span className="eyebrow-sep" aria-hidden="true">·</span>
+          A Rajasthani welcome
         </motion.p>
 
         <h1 id="hero-title">
           <span className="hero-line-mask">
             <motion.span className="hero-line" {...line(0)}>
-              Make room
+              Padharo Sa.
             </motion.span>
           </span>
           <span className="hero-line-mask">
             <motion.span className="hero-line" {...line(1)}>
-              for <em>beautiful</em>
+              A royal welcome
             </motion.span>
           </span>
           <span className="hero-line-mask">
             <motion.span className="hero-line" {...line(2)}>
-              moments.
+              to your <em>day.</em>
             </motion.span>
           </span>
         </h1>
@@ -103,7 +104,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
         >
-          A welcoming setting for the gatherings that stay with you — right here in Pipliya Kala.
+          Bring the warmth of Rajasthani hospitality to your wedding, sangeet or family
+          celebration — marigolds at the door, music in the courtyard, and room for everyone
+          you love.
         </motion.p>
 
         <motion.div
@@ -128,16 +131,16 @@ export default function Hero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.1 }}
       >
-        <span>01 — A setting made for togetherness</span>
+        <span>01 — A Rajasthani welcome</span>
         <span className="hero-caption-location">
           <MapPin size={12} strokeWidth={1.8} aria-hidden="true" />
           {venue.locality}, Rajasthan
         </span>
       </motion.div>
 
-      <a className="hero-scroll" href="#story" aria-label="Scroll to explore the venue">
+      <a className="hero-scroll" href="#welcome" aria-label="Scroll to the Rajasthani welcome">
         <span className="hero-scroll-line" aria-hidden="true" />
-        <span>Scroll to explore</span>
+        <span>Scroll to enter</span>
       </a>
     </section>
   );

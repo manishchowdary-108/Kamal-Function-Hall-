@@ -26,7 +26,7 @@ export default function Celebrations() {
           <Photo
             src="/images/feature.webp"
             blur={blurs.feature}
-            alt="A celebration table dressed with flowers, glassware and warm candlelight"
+            alt="The ornate facade of a Rajasthani palace, with carved arches and domes"
             className="feature-photo"
             sizes="(max-width: 900px) 100vw, 50vw"
             width={1500}
@@ -54,20 +54,20 @@ export default function Celebrations() {
           <Reveal>
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              Gather here
+              The celebration
             </p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="celebrations-title">
-              For every reason
+              Every occasion,
               <br />
-              to come <em>together.</em>
+              a <em>royal affair.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="feature-copy">
-              Whether you’re bringing family and friends together for a wedding, a milestone, or
-              a joyful get-together, we’d love to hear what you have in mind.
+              A wedding, a sangeet, a family milestone — bring the scale and spirit of Rajasthan
+              to the day, with a setting that already feels like an occasion.
             </p>
           </Reveal>
 
@@ -88,7 +88,7 @@ export default function Celebrations() {
 
           <Reveal delay={0.3}>
             <ActionLink href="#inquiry" variant="dark">
-              Start a conversation
+              Plan your celebration
             </ActionLink>
           </Reveal>
         </div>

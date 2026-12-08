@@ -23,7 +23,7 @@
 }
 
 .hero-photo .photo-img {
-  object-position: center 56%;
+  object-position: center 50%;
 }
 
 .hero-shade {
@@ -103,11 +103,24 @@
 }
 
 .hero .eyebrow {
+  gap: 0.6rem;
   margin-bottom: 1.6rem;
 }
 
+.hero .devanagari {
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+}
+
+.hero-toran {
+  top: 1.35rem;
+  width: min(680px, 78vw);
+  opacity: 0.92;
+}
+
 .hero h1 {
-  max-width: 11ch;
+  max-width: 100%;
   font-size: clamp(3.4rem, 8.4vw, 7.2rem);
   line-height: 0.96;
   letter-spacing: -0.015em;
@@ -709,9 +722,373 @@
   color: var(--gold-light);
 }
 
+.quote-devanagari {
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  opacity: 0.85;
+}
+
 .quote-byline {
   font-size: 0.57rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #d8b98a;
+}
+
+/* Rajasthani welcome */
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 82% 10%, rgba(197, 138, 56, 0.13), transparent 34%),
+    linear-gradient(180deg, var(--paper-soft), rgba(255, 249, 239, 0.96));
+}
+
+.welcome::before,
+.couple::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--jaali);
+  background-size: 72px 72px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.welcome > .container,
+.couple > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-toran {
+  top: 0;
+  width: min(620px, 80vw);
+  opacity: 0.85;
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-top: 0;
+}
+
+.welcome-media {
+  position: relative;
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+
+.welcome-jharokha {
+  aspect-ratio: 3 / 4;
+  filter: drop-shadow(0 24px 44px rgba(42, 17, 13, 0.22));
+}
+
+.welcome-photo {
+  height: 100%;
+}
+
+.welcome-photo .photo-img {
+  object-position: center 48%;
+}
+
+.welcome-seal {
+  position: absolute;
+  left: -1.1rem;
+  bottom: -1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border: 1px solid rgba(240, 199, 123, 0.65);
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--gold-light);
+  box-shadow: 0 14px 30px rgba(42, 17, 13, 0.28);
+  text-align: center;
+}
+
+.welcome-seal::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(240, 199, 123, 0.3);
+  border-radius: 50%;
+}
+
+.welcome-seal .devanagari {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.welcome-seal small {
+  margin-top: 0.25rem;
+  font-size: 0.47rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d8b98a;
+}
+
+.welcome-copy h2 {
+  font-size: clamp(2.3rem, 4.3vw, 3.7rem);
+  line-height: 1.12;
+}
+
+.welcome-copy h2 em {
+  color: var(--red);
+}
+
+.welcome-copy > p {
+  max-width: 34rem;
+  margin-top: 1.3rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.welcome-copy .text-link {
+  margin-top: 1.8rem;
+}
+
+.welcome-rituals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: clamp(1.8rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.welcome-ritual {
+  position: relative;
+  height: 100%;
+  padding: 1.4rem 1.3rem 1.5rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, 0.72);
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s,
+    border-color 0.4s;
+}
+
+.welcome-ritual::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.3rem;
+  width: 2.4rem;
+  height: 2px;
+  background: var(--gold);
+}
+
+.welcome-ritual:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 138, 56, 0.5);
+  box-shadow: var(--shadow-soft);
+}
+
+.welcome-ritual-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(197, 138, 56, 0.55);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--red);
+}
+
+.welcome-ritual h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 400;
+}
+
+.welcome-ritual p {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+/* Bride and groom */
+
+.couple {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.couple-heading {
+  max-width: 48rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.couple-heading .eyebrow {
+  justify-content: center;
+}
+
+.couple-heading h2 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.1;
+}
+
+.couple-heading h2 em {
+  color: var(--red);
+}
+
+.couple-heading > p {
+  max-width: 40rem;
+  margin: 1.2rem auto 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.couple-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+}
+
+.couple-portrait {
+  margin: 0;
+}
+
+.couple-jharokha {
+  aspect-ratio: 3 / 4;
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+.couple-photo {
+  height: 100%;
+}
+
+.couple-photo .photo-img {
+  object-position: center 24%;
+}
+
+.couple-portrait figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.couple-portrait figcaption span {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.couple-portrait figcaption small {
+  max-width: 16rem;
+  color: var(--muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.couple-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.couple-amp {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: 0.75;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.couple-lotus {
+  width: 42px;
+  height: 42px;
+  color: var(--red);
+}
+
+.couple-center p {
+  max-width: 23rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.couple-center .text-link {
+  margin-top: 0.2rem;
+}
+
+.couple-wide {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+  border: 1px solid rgba(197, 138, 56, 0.4);
+  background: var(--maroon);
+}
+
+.couple-wide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 42%, rgba(42, 15, 17, 0.78) 100%);
+  pointer-events: none;
+}
+
+.couple-wide-photo {
+  display: block;
+  height: clamp(250px, 38vw, 460px);
+}
+
+.couple-wide-photo .photo-img {
+  object-position: center 45%;
+}
+
+.couple-wide::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255, 249, 239, 0.28);
+  pointer-events: none;
+}
+
+.couple-wide-caption {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.2rem, 3vw, 2rem);
+  bottom: clamp(1.1rem, 2.5vw, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: var(--white);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.couple-wide-caption span {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+}
+
+.couple-wide-caption small {
+  color: var(--gold-light);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }

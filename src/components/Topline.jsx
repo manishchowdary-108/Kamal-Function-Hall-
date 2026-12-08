@@ -5,7 +5,7 @@ export default function Topline() {
   return (
     <div className="topline">
       <div className="container topline-inner">
-        <span className="topline-note">Celebrations, made personal</span>
+        <span className="topline-note">Padharo Sa · A Rajasthani welcome</span>
         <div className="topline-contacts" aria-label="Quick contact">
           <a href={venue.phoneHref}>
             <Phone size={12} strokeWidth={1.8} aria-hidden="true" />

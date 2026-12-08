@@ -412,3 +412,139 @@
     opacity: 1;
   }
 }
+
+@media (max-width: 1100px) {
+  .main-nav {
+    gap: 1.5rem;
+  }
+
+  .nav-cta {
+    padding: 0.8rem 0.9rem;
+  }
+}
+
+@media (max-width: 920px) {
+  .welcome-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .welcome-media {
+    width: min(100%, 360px);
+  }
+
+  .welcome-copy {
+    max-width: 40rem;
+  }
+
+  .welcome-rituals {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .couple-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'bride groom'
+      'center center';
+    gap: 1.6rem;
+  }
+
+  .couple-portrait-bride {
+    grid-area: bride;
+  }
+
+  .couple-portrait-groom {
+    grid-area: groom;
+  }
+
+  .couple-center {
+    grid-area: center;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  .couple-jharokha {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 720px) {
+  .welcome-seal {
+    left: -0.5rem;
+    bottom: -0.8rem;
+    width: 96px;
+    height: 96px;
+  }
+
+  .welcome-seal .devanagari {
+    font-size: 0.95rem;
+  }
+
+  .couple-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'bride'
+      'center'
+      'groom';
+  }
+
+  .couple-center {
+    padding: 0.5rem 0;
+  }
+
+  .couple-wide {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-kicker .eyebrow {
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero-toran {
+    width: 88vw;
+  }
+
+  .quote-lotus-right {
+    display: none;
+  }
+
+  .welcome-media {
+    width: 88%;
+  }
+
+  .welcome-seal {
+    left: -0.4rem;
+    bottom: -0.7rem;
+    width: 84px;
+    height: 84px;
+  }
+
+  .welcome-seal .devanagari {
+    font-size: 0.82rem;
+  }
+
+  .welcome-seal small {
+    font-size: 0.4rem;
+  }
+
+  .welcome-ritual {
+    padding: 1.2rem;
+  }
+
+  .couple-wide-photo {
+    height: 230px;
+  }
+
+  .couple-wide-caption small {
+    font-size: 0.48rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toran svg {
+    animation: none;
+  }
+}

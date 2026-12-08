@@ -69,20 +69,20 @@ export default function Inquiry() {
           <Reveal>
             <p className="eyebrow light">
               <span className="eyebrow-rule" />
-              Let’s make a day of it
+              Padharo Sa · Let’s begin
             </p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="inquiry-title">
-              Tell us what
+              Tell us about
               <br />
-              you’re <em>celebrating.</em>
+              your <em>celebration.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="inquiry-intro">
-              Share a few details and start planning your gathering at Kamal Function Hall,
-              Pipliya Kala.
+              Share a few details and we’ll help you plan a day with the warmth of Rajasthan at
+              Kamal Function Hall, Pipliya Kala.
             </p>
           </Reveal>
 
@@ -214,7 +214,7 @@ export default function Inquiry() {
               <textarea
                 name="message"
                 rows="3"
-                placeholder="What would make your day special?"
+                placeholder="Tell us about your celebration, rituals or the mood you have in mind."
               />
             </label>
 

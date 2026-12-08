@@ -17,7 +17,7 @@ export default function Footer() {
           </span>
         </a>
 
-        <p className="footer-tagline">Made for moments that matter.</p>
+        <p className="footer-tagline">Padharo Sa. Your celebration, our honour.</p>
 
         <nav className="footer-nav" aria-label="Footer navigation">
           {navLinks.map((link) => (
@@ -41,7 +41,7 @@ export default function Footer() {
         <span>
           {venue.locality} · {venue.region}
         </span>
-        <span>Photography is illustrative.</span>
+        <span>Palace and wedding photography is illustrative.</span>
       </div>
     </footer>
   );
